@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lime leaderboards</title>
+<meta name="description" content="Who has the most limes, trivia points and scramble wins in erobb221's Twitch chat.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%231f7a35'/%3E%3Ccircle cx='16' cy='16' r='12' fill='%23c9ee45'/%3E%3Cpath d='M16 4v24M4 16h24M7.500 7.500l17 17M24.500 7.500l-17 17' stroke='%23f7ffdc' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Paytone+One&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a10);--ink:light-dark(#12301a,#ecf7dc);--soft:light-dark(#4b6351,#a9c3a4);--bar:light-dark(#e6f7ae,#24492a);--line:light-dark(#d5e4c4,#25402b);--top:light-dark(#c9ee45,#174d28);--floor:light-dark(#a9d62b,#103a1d);--shade:light-dark(#7fae17,#0a2712);--pink:light-dark(#d81b60,#ff7fae)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Paytone One",Figtree,system-ui,sans-serif;font-weight:400;line-height:1.08;margin:0}
+.band{padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin:auto}
+header{background:linear-gradient(to top,var(--floor) 0 122px,var(--top) 122px);padding-block:28px 32px}
+header .in{display:grid;gap:28px}
+h1{font-size:clamp(32px,5vw,52px);text-wrap:balance}
+header p{margin:12px 0 0;max-width:46ch;font-size:17px}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:14px}
+a{color:inherit;font-weight:600;text-underline-offset:4px}
+nav a{padding-block:10px}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none;align-items:end}
+.podium li{text-align:center}
+.podium svg{display:block;margin:auto;overflow:visible}
+.podium b{display:block;margin-top:14px;overflow-wrap:anywhere;line-height:1.2}
+.podium .num{font-size:clamp(20px,3.4vw,34px);display:block;margin-top:4px}
+.find{padding-block:28px 0}
+label{font-weight:800;display:block;margin-bottom:6px}
+input{font:inherit;color:inherit;background:var(--bg);width:min(100%,360px);height:48px;padding:0 14px;border:2px solid var(--ink);border-radius:10px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+#you{margin:8px 0 0;min-height:1.5em}
+main{display:grid;gap:44px 48px;padding-block:12px 56px}
+h2{font-size:28px}
+section p{margin:4px 0 12px;color:var(--soft)}
+ol{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);background:linear-gradient(var(--bar),var(--bar)) 0/var(--w) 100% no-repeat}
+.rows i{font-style:normal;color:var(--soft);font-variant-numeric:tabular-nums}
+.rows span{overflow-wrap:anywhere;font-weight:600}
+.rows b{font-variant-numeric:tabular-nums;text-align:right}
+.rows small{display:block;font-size:13px;font-weight:400;color:var(--soft)}
+.rows .me{box-shadow:inset 0 0 0 3px var(--pink)}
+button{font:inherit;font-weight:800;color:inherit;background:none;border:2px solid var(--ink);border-radius:10px;min-height:44px;padding:0 16px;margin-top:14px;cursor:pointer}
+button:hover{background:var(--bar)}
+.how{background:var(--top);padding-block:40px}
+dl{display:grid;gap:18px 40px;margin:20px 0 0}
+dt{font-family:"Paytone One",Figtree,sans-serif;font-size:20px}
+dd{margin:2px 0 0}
+footer{padding-block:22px 32px;color:var(--soft);font-size:15px}
+@media(max-width:480px){.podium{gap:6px}.podium b{font-size:13px}}
+@media(min-width:640px){dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:900px){header .in{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}main{grid-template-columns:repeat(2,minmax(0,1fr))}dl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+  <div>
+    <h1 id="lead">Who has the most limes?</h1>
+    <p>Leaderboards for the bot games in erobb221's chat.</p>
+    <nav aria-label="Leaderboards"><a href="#limes">Limes</a><a href="#week">This week</a><a href="#points">All time</a><a href="#scramble">Scramble</a><a href="#how">How to play</a></nav>
+  </div>
+  <ol class="podium" id="podium" aria-label="Top three by limes"></ol>
+</div></header>
+
+<div class="band"><div class="in">
+  <div class="find">
+    <label for="name">Find your name</label>
+    <input id="name" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="25" placeholder="Twitch name">
+    <p id="you" aria-live="polite"></p>
+  </div>
+  <main id="boards"></main>
+</div></div>
+
+<div class="band how" id="how"><div class="in">
+  <h2>How to get on the board</h2>
+  <dl>
+    <div><dt>^trivia</dt><dd>Answer first to score points. Every point also pays 10 limes.</dd></div>
+    <div><dt>^scramble</dt><dd>Unscramble the word before anyone else. Wins in a row build a streak.</dd></div>
+    <div><dt>^number and ^math</dt><dd>Quick games for limes: guess the number, or solve the sum first.</dd></div>
+    <div><dt>^daily</dt><dd>Free limes, once a day.</dd></div>
+    <div><dt>^gamble, ^slots, ^roulette</dt><dd>Bet the limes you have. You can lose them too.</dd></div>
+    <div><dt>^duel and ^give</dt><dd>Play someone for their limes, or hand some over.</dd></div>
+  </dl>
+</div></div>
+
+<footer class="band"><div class="in"><span id="fresh">Loading the scores...</span> The bot only plays while the stream is offline. This is a page made for chat, not by erobb221.</div></footer>
+
+<script>
+{
+const DATA_URL = location.hostname === 'localhost' ? 'data.json' : 'https://raw.githubusercontent.com/limeboard/limeboard.github.io/data/data.json';   // the bot's server sends new scores there
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const num = n => Number(n).toLocaleString('en-US');
+const BOARDS = [
+  { id: 'limes', title: 'Most limes', unit: 'limes', note: () => 'Everyone holding at least one lime.' },
+  { id: 'week', title: 'Trivia this week', unit: 'points', note: d => `Starts over ${day(d.resets)} at midnight Eastern.` + (d.lastWeek ? ` Last week's winner: ${d.lastWeek}.` : '') },
+  { id: 'points', title: 'Trivia, all time', unit: 'points', note: () => 'Every trivia point ever scored in this chat.' },
+  { id: 'scramble', title: 'Scramble wins', unit: 'wins', note: d => d.streak && d.streak.name && d.streak.n > 1 ? `${d.streak.name} is on a streak of ${d.streak.n}.` : 'Words solved first, with each best streak.' }
+];
+const open = {};
+let data = null;
+const day = iso => new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+
+function slice(size) {
+  // A cut lime: rind, pith, nine segments, one highlight.
+  let seg = '';
+  for (let i = 0; i < 9; i++) seg += `<path transform="rotate(${i * 40} 50 50)" d="M50 46 L37.500 15.500 Q50 8.500 62.500 15.500 Z" fill="${i % 2 ? '#a5d62a' : '#b4e23a'}" stroke="#a5d62a" stroke-width="2" stroke-linejoin="round"/><path transform="rotate(${i * 40} 50 50)" d="M50 37 L47 21" stroke="#dcf58a" stroke-width="1.800" stroke-linecap="round"/>`;
+  return `<svg viewBox="0 0 100 106" width="${size}%" aria-hidden="true"><ellipse cx="54" cy="100" rx="42" ry="6" fill="var(--shade)"/><circle cx="50" cy="50" r="50" fill="#1f7a35"/><path d="M50 0a50 50 0 0 1 0 100a54 54 0 0 0 0-100" fill="#155c27"/><circle cx="50" cy="50" r="45" fill="#f7ffdc"/>${seg}<circle cx="50" cy="50" r="3.500" fill="#f7ffdc"/></svg>`;
+}
+
+function draw() {
+  const me = $('name').value.trim().replace(/^@/, '').toLowerCase();
+  const top = data.limes.slice(0, 3);
+  $('lead').textContent = top.length ? `${top[0].name} has the most limes` : 'Nobody has any limes yet';
+  $('podium').innerHTML = top.map(p => `<li>${slice(Math.max(34, 100 * Math.sqrt(p.n / top[0].n)))}<b>${esc(p.name)}</b><span class="num">${num(p.n)}</span></li>`).join('');
+  $('boards').innerHTML = BOARDS.map(b => {
+    const all = data[b.id] || [], max = all.length ? all[0].n : 1;
+    const rows = all.map((p, i) => ({ p, i })).filter(r => open[b.id] || r.i < 10 || r.p.name.toLowerCase() === me);
+    return `<section id="${b.id}"><h2>${b.title}</h2><p>${esc(b.note(data))}</p><ol class="rows">` + rows.map(({ p, i }) =>
+      `<li style="--w:${(100 * p.n / max).toFixed(1)}%"${p.name.toLowerCase() === me ? ' class="me"' : ''}><i>${i + 1}</i><span>${esc(p.name)}</span><b>${num(p.n)}${p.x ? `<small>best streak ${num(p.x)}</small>` : ''}</b></li>`).join('') +
+      (all.length ? '' : '<li><i></i><span>Nobody yet. Be the first.</span></li>') + '</ol>' +
+      (all.length > 10 ? `<button type="button" id="more-${b.id}" data-b="${b.id}" aria-expanded="${!!open[b.id]}">${open[b.id] ? 'Show top 10' : `Show all ${all.length}`}</button>` : '') + '</section>';
+  }).join('');
+  const found = me && BOARDS.map(b => { const i = (data[b.id] || []).findIndex(p => p.name.toLowerCase() === me); return i < 0 ? '' : `#${i + 1} in ${b.title.toLowerCase()} (${num(data[b.id][i].n)})`; }).filter(Boolean);
+  $('you').textContent = !me ? '' : found.length ? found.join(', ') : 'Not on any board yet. Type the full name.';
+  fresh();
+}
+
+function fresh() {
+  if (!data) return;
+  const min = Math.max(0, Math.round((Date.now() - new Date(data.updated)) / 60000));
+  const ago = min < 2 ? 'just now' : min < 90 ? `${min} minutes ago` : min < 2880 ? `${Math.round(min / 60)} hours ago` : `${Math.round(min / 1440)} days ago`;
+  $('fresh').textContent = `Scores updated ${ago}.`;
+}
+
+async function load() {
+  try {
+    const r = await fetch(DATA_URL + '?t=' + Math.floor(Date.now() / 60000));
+    if (!r.ok) throw new Error(r.status);
+    const next = await r.json();
+    if (!data || next.updated !== data.updated) { data = next; draw(); } else fresh();
+  } catch (e) { if (!data) $('fresh').textContent = "The scores didn't load. Trying again in a minute."; else fresh(); }
+}
+
+try { $('name').value = localStorage.getItem('name') || ''; } catch (e) {}
+$('name').addEventListener('input', () => { try { localStorage.setItem('name', $('name').value); } catch (e) {} if (data) draw(); });
+$('boards').addEventListener('click', e => { const b = e.target.dataset.b; if (b) { open[b] = !open[b]; draw(); $('more-' + b).focus(); } });
+load();
+setInterval(load, 120000);
+}
+</script>
+</body>
+</html>
